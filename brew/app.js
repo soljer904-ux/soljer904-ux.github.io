@@ -106,9 +106,9 @@
   // ---------- views ----------
   function home() {
     var h = '<section class="card"><h2>Pick a recipe</h2>';
-    DATA.recipes.forEach(function (r) {
+    DATA.recipes.forEach(function (r, ri) {
       var st = load(r.id), started = Object.keys(st.starts).length, step = r.steps[st.cur];
-      h += '<button class="pick" data-go="' + esc(r.id) + '"><strong>' + esc(r.name) + '</strong><span>' + esc(r.style) + ' · ' + esc(r.brew) + '</span>' +
+      h += '<button class="pick pick-' + ri + ' pick-' + esc(r.id) + '" data-go="' + esc(r.id) + '"><strong>' + esc(r.name) + '</strong><span>' + esc(r.style) + ' · ' + esc(r.brew) + '</span>' +
         (started ? '<span class="live">On step ' + (st.cur + 1) + ': ' + esc(step ? step.title : "done") + '</span>' : '') + '</button>';
     });
     h += '</section>';
@@ -147,17 +147,14 @@
         '<div class="row"><button class="btn" data-act="back">◀ Back</button><button class="btn" data-tab="all">All steps</button></div>';
     }
     var step = r.steps[st.cur], t = timing(step, st), next = r.steps[st.cur + 1];
-    var h = '<div class="split"><div><section class="hero">';
+    var h = '<div class="split"><div><div class="now"><section class="hero">';
     h += '<p class="kick">Step ' + (st.cur + 1) + ' of ' + n + (step.plan ? ' · plan ' + esc(step.plan) : '') + '</p>';
-    h += '<h2>' + esc(step.title) + '</h2>';
+    h += '<div class="hrow"><h2>' + esc(step.title) + '</h2>' + (step.big ? '<span class="target">' + esc(step.big) + '</span>' : '') + '</div>';
     h += '<div class="bigt" id="bigT" data-cd="main"></div>';
     h += '<p class="meta" id="bigL" data-cd="label"></p>';
-    if (step.big) h += '<span class="target">' + esc(step.big) + '</span>';
     h += '</section>';
     h += '<button class="btn big' + (t ? '' : ' go') + '" data-act="main">' +
-      (!t ? '▶ Start ' + esc(step.title.toLowerCase()) : next ? 'Done ▶ ' + esc(next.title) : 'Finish brew ✓') + '</button>';
-    h += '<div class="row"><button class="btn" data-act="back"' + (st.cur ? '' : ' disabled') + '>◀ Back</button>' +
-      '<button class="btn" data-act="skip">' + (next ? 'Skip ▶' : 'Skip to end') + '</button></div>';
+      (!t ? '▶ Start ' + esc(step.title.toLowerCase()) : next ? 'Done ▶ ' + esc(next.title) : 'Finish brew ✓') + '</button></div>';
     if (step.additions && step.additions.length) {
       h += '<section class="card"><h2>Additions (minutes left in the boil)</h2>';
       step.additions.forEach(function (a, i) {
@@ -167,16 +164,30 @@
       h += '</section>';
     }
     h += '</div><div>';
+    if (step.uses && step.uses.length) {
+      h += '<section class="card ing"><h2>You need for this step</h2>';
+      r.ingredients.forEach(function (g, gi) {
+        g.items.forEach(function (it) {
+          if (step.uses.indexOf(it.id) < 0) return;
+          var k = gi + ":" + it.id, on = !!st.ticks[k];
+          h += '<label class="tick' + (on ? ' on' : '') + '"><input type="checkbox" data-tick="' + esc(k) + '"' + (on ? ' checked' : '') + '><span>' + esc(it.text) + '</span></label>';
+        });
+      });
+      h += '</section>';
+    }
     h += '<section class="card"><h2>What to do</h2><ol class="do">';
     step.do.forEach(function (d) { h += '<li>' + esc(d) + '</li>'; });
     h += '</ol>' + (step.check ? '<p class="check">⚠️ ' + esc(step.check) + '</p>' : '') + '</section>';
+    h += '<details class="more"><summary>Back, skip or fix the time ▾</summary>';
+    h += '<div class="row"><button class="btn" data-act="back"' + (st.cur ? '' : ' disabled') + '>◀ Back</button>' +
+      '<button class="btn" data-act="skip">' + (next ? 'Skip ▶' : 'Skip to end') + '</button></div>';
     h += '<section class="card"><h2>Fix the start time</h2>';
     h += '<div class="adj"><input type="time" id="startAt" aria-label="Step started at" value="' + (t ? hm(t.start) : hm(Date.now())) + '">' +
       '<button class="btn small" data-act="setstart" style="width:auto;padding:0 18px">Set</button></div>';
     h += '<div class="row3"><button class="btn small" data-act="minus5">−5 min</button><button class="btn small" data-act="minus1">−1 min</button><button class="btn small" data-act="plus1">+1 min</button></div>';
     h += '<p class="muted">Started earlier than you tapped? Set the real time it began. Earlier means less time left.</p>';
     if (t) h += '<button class="btn small" data-act="clear">Clear this step’s start</button>';
-    h += '</section>';
+    h += '</section></details>';
     if (next) h += '<p class="muted">Next: <b>' + esc(next.title) + '</b>' + (next.big ? ' · ' + esc(next.big) : '') + '</p>';
     h += '</div></div>';
     return h;
@@ -220,7 +231,9 @@
     var h = '<h2 id="rname" style="font-size:1.5rem;margin:0 0 8px">' + esc(r.name) + '</h2>' + tabs(r, t);
     h += t === "all" ? allView(r, st) : t === "ing" ? ingView(r, st) : stepView(r, st);
     if (t !== "step") h += settingsCard(r);
+    var wasOpen = !!document.querySelector('details.more[open]');
     app.innerHTML = h;
+    if (wasOpen) { var dm = document.querySelector('details.more'); if (dm) dm.open = true; }
     wakeStatus();
     tick();
   }
@@ -234,10 +247,10 @@
     var t = timing(step, st);
     var big = document.querySelector('[data-cd="main"]'), lab = document.querySelector('[data-cd="label"]');
     if (big) {
-      big.classList.remove("over");
+      big.classList.remove("over", "warn", "last");
       if (!t) { big.textContent = step.minutes ? dur(step.minutes * 60) : "--:--"; lab.textContent = step.minutes ? step.minutes + " min · not started" : "Not started"; }
       else if (step.minutes) {
-        if (t.left >= 0) { big.textContent = dur(t.left); lab.textContent = "left · started " + hm(t.start) + " · ends " + hm(t.endsAt); }
+        if (t.left >= 0) { big.textContent = dur(t.left); if (t.left <= 60) big.classList.add("last"); else if (t.left <= 300) big.classList.add("warn"); lab.textContent = "left · started " + hm(t.start) + " · ends " + hm(t.endsAt); }
         else { big.textContent = "+" + dur(-t.left); big.classList.add("over"); lab.textContent = "over time · ended " + hm(t.endsAt) + " · tap Done"; }
       } else { big.textContent = dur(t.elapsed); lab.textContent = "elapsed · started " + hm(t.start); }
     }

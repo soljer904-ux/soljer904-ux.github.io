@@ -192,7 +192,11 @@
       "Clean and sanitise fermenter 2.",
       "Heat about 18 L of strike water to 67–68 °C."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w1",
+      "w4"
+     ]
     },
     {
      "id": "mash",
@@ -204,7 +208,12 @@
       "Mash in. Stir out any dough balls.",
       "Hold 65–66 °C for 60 min, lid on."
      ],
-     "check": "If the kit sheet gives a different mash temperature, the kit sheet wins."
+     "check": "If the kit sheet gives a different mash temperature, the kit sheet wins.",
+     "uses": [
+      "g1",
+      "g2",
+      "g3"
+     ]
     },
     {
      "id": "mashout",
@@ -227,7 +236,11 @@
       "Sparge with about 11 L at 76 °C.",
       "Aim for about 27 L pre-boil."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w2",
+      "w3"
+     ]
     },
     {
      "id": "boil",
@@ -248,6 +261,10 @@
        "at": 15,
        "text": "200 g maltodextrin + put the chiller in"
       }
+     ],
+     "uses": [
+      "h1",
+      "x1"
      ]
     },
     {
@@ -261,6 +278,12 @@
       "Cool to 80 °C.",
       "Add 15 g each Simcoe, Mosaic, Centennial, Citra.",
       "Whirlpool 30 min."
+     ],
+     "uses": [
+      "h2",
+      "h3",
+      "h4",
+      "h5"
      ]
     },
     {
@@ -281,6 +304,9 @@
       "Transfer to fermenter 2.",
       "Take the OG (target 1.034).",
       "Pitch WHC Low Rider Mk2 (11 g) at 19 °C."
+     ],
+     "uses": [
+      "y1"
      ]
     },
     {
@@ -292,6 +318,9 @@
       "Fermenter into the fridge.",
       "Set 19 °C.",
       "Drop the Tilt in."
+     ],
+     "uses": [
+      "d1"
      ]
     }
    ]
@@ -422,7 +451,14 @@
       "Heat about 20 L of strike water to about 68 °C.",
       "Clean and sanitise while it heats."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w1",
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
     },
     {
      "id": "mash",
@@ -433,6 +469,12 @@
      "do": [
       "Mash in. Stir out any dough balls.",
       "Hold 66 °C for 60 min."
+     ],
+     "uses": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
      ]
     },
     {
@@ -456,7 +498,11 @@
       "Sparge with about 8 L at 76 °C.",
       "Aim for about 28 L pre-boil."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w2",
+      "w3"
+     ]
     },
     {
      "id": "boil",
@@ -482,6 +528,12 @@
        "at": 5,
        "text": "20 g Bramling Cross + 250 g maltodextrin (dissolve in ~1 L of wort first, then tip back)"
       }
+     ],
+     "uses": [
+      "h1",
+      "h2",
+      "x1",
+      "n1"
      ]
     },
     {
@@ -495,6 +547,9 @@
       "Cool to 90 °C if above it.",
       "Add 50 g Bramling Cross.",
       "Hold 15 min. Recirculate over the hops if you can."
+     ],
+     "uses": [
+      "h3"
      ]
     },
     {
@@ -516,6 +571,9 @@
       "Take the OG (target 1.060).",
       "Pitch the Mango Madness.",
       "Set the controller to 30 °C and leave it."
+     ],
+     "uses": [
+      "y1"
      ]
     },
     {
@@ -526,6 +584,10 @@
       "Split the 3 vanilla pods lengthways.",
       "Cover with about 300 ml dark rum.",
       "Lid on. They wait until Thu 3 Dec."
+     ],
+     "uses": [
+      "v1",
+      "r1"
      ]
     }
    ]
@@ -619,7 +681,10 @@
       "Clean and sanitise fermenter 1, hoses, paddle, thermometer.",
       "Heat about 21 L of strike water to about 68 °C."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w1"
+     ]
     },
     {
      "id": "mash",
@@ -630,6 +695,11 @@
      "do": [
       "Dough in at 66 °C. Check the temperature.",
       "Lid on. Hold 75 min."
+     ],
+     "uses": [
+      "g1",
+      "g2",
+      "g3"
      ]
     },
     {
@@ -653,7 +723,11 @@
       "Sparge with about 7 L at 76 °C.",
       "Aim for about 28 L pre-boil."
      ],
-     "check": "Water: estimate (head brewer), your own numbers win."
+     "check": "Water: estimate (head brewer), your own numbers win.",
+     "uses": [
+      "w2",
+      "w3"
+     ]
     },
     {
      "id": "heat",
@@ -684,6 +758,10 @@
        "at": 15,
        "text": "20 g Citra (+ whirlfloc and chiller in, if you use them)"
       }
+     ],
+     "uses": [
+      "h1",
+      "h2"
      ]
     },
     {
@@ -697,6 +775,9 @@
       "Cool to 80 °C.",
       "Add 30 g Citra.",
       "Hold 10 min."
+     ],
+     "uses": [
+      "h3"
      ]
     },
     {
@@ -718,6 +799,9 @@
       "Take the OG (target 1.058).",
       "Pitch both US-05.",
       "Set the controller to 20 °C."
+     ],
+     "uses": [
+      "y1"
      ]
     },
     {
@@ -728,6 +812,9 @@
      "do": [
       "Clean down.",
       "Bag 80 g Citra in the freezer for the dry hop on Wed 16 Dec."
+     ],
+     "uses": [
+      "h4"
      ]
     }
    ]
