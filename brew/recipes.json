@@ -1,0 +1,736 @@
+{
+ "updated": "2026-11-29",
+ "source_note": "Copied from the head brewer's brew-day notes (29 Nov 2026). Water figures are estimates (head brewer); your own numbers win. Times marked 'plan' are from the notes; the timers use the times you actually tap.",
+ "upcoming": [
+  {
+   "date": "2026-12-01",
+   "label": "Tue 1 Dec",
+   "beer": "Porter",
+   "what": "First gravity check (target FG 1.020)"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Thu 3 Dec",
+   "beer": "Porter",
+   "what": "Gravity check – stable two days? Then add vanilla pods and rum"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Fri 4 Dec",
+   "beer": "Low Rider",
+   "what": "Gravity check (target FG 1.011)"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Sat 5 Dec",
+   "beer": "Porter",
+   "what": "Keg"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Sat 5 Dec",
+   "beer": "Low Rider",
+   "what": "Dump yeast and dry hop (20 g each Simcoe, Mosaic, Centennial, Citra, 48 h)"
+  },
+  {
+   "date": "2026-12-06",
+   "label": "Sun 6 Dec",
+   "beer": "Citra IPA",
+   "what": "Brew day"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Mon 7 Dec",
+   "beer": "Low Rider",
+   "what": "Cold crash"
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Wed 9 Dec",
+   "beer": "Low Rider",
+   "what": "Keg"
+  },
+  {
+   "date": "2026-12-14",
+   "label": "Mon 14 Dec",
+   "beer": "Citra IPA",
+   "what": "Gravity check (target FG 1.012)"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Wed 16 Dec",
+   "beer": "Citra IPA",
+   "what": "Dry hop 80 g Citra"
+  },
+  {
+   "date": "2026-12-19",
+   "label": "Sat 19 Dec",
+   "beer": "Citra IPA",
+   "what": "Cold crash"
+  },
+  {
+   "date": "2026-12-20",
+   "label": "Sun 20 Dec",
+   "beer": "Citra IPA",
+   "what": "Keg"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Wed 23 Dec",
+   "beer": "Citra IPA",
+   "what": "Ready (about)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "low-rider",
+   "name": "WHC Low Rider",
+   "style": "West Coast session IPA",
+   "brew": "Sun 29 Nov · brew 1 · fermenter 2",
+   "batch": "23 L",
+   "targets": {
+    "OG": "1.034",
+    "FG": "1.011",
+    "ABV": "3%",
+    "IBU": "35"
+   },
+   "source": "low-rider-brew-day-2026-11-29.md",
+   "ingredients": [
+    {
+     "group": "Grain",
+     "items": [
+      {
+       "id": "g1",
+       "text": "2.4 kg Simpsons Low Colour Maris Otter"
+      },
+      {
+       "id": "g2",
+       "text": "500 g wheat malt"
+      },
+      {
+       "id": "g3",
+       "text": "300 g Munich II"
+      }
+     ]
+    },
+    {
+     "group": "Hops (boil and whirlpool)",
+     "items": [
+      {
+       "id": "h1",
+       "text": "15 g Magnum – 60 min"
+      },
+      {
+       "id": "h2",
+       "text": "15 g Simcoe – whirlpool"
+      },
+      {
+       "id": "h3",
+       "text": "15 g Mosaic – whirlpool"
+      },
+      {
+       "id": "h4",
+       "text": "15 g Centennial – whirlpool"
+      },
+      {
+       "id": "h5",
+       "text": "15 g Citra – whirlpool"
+      }
+     ]
+    },
+    {
+     "group": "Keep back for dry hop (Sat 5 Dec)",
+     "items": [
+      {
+       "id": "d1",
+       "text": "20 g each Simcoe, Mosaic, Centennial, Citra"
+      }
+     ]
+    },
+    {
+     "group": "Extras and yeast",
+     "items": [
+      {
+       "id": "x1",
+       "text": "200 g maltodextrin – 15 min"
+      },
+      {
+       "id": "y1",
+       "text": "WHC Low Rider Mk2 yeast, 11 g"
+      }
+     ]
+    },
+    {
+     "group": "Water",
+     "items": [
+      {
+       "id": "w1",
+       "text": "~18 L strike water at 67–68 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w2",
+       "text": "~11 L sparge water at 76 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w3",
+       "text": "~27 L pre-boil – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w4",
+       "text": "Water profile ~2:1 sulphate to chloride"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "prep",
+     "title": "Prep and strike water",
+     "plan": "08:45",
+     "big": "~18 L · 67–68 °C",
+     "do": [
+      "Clean and sanitise fermenter 2.",
+      "Heat about 18 L of strike water to 67–68 °C."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "mash",
+     "title": "Mash",
+     "plan": "09:15",
+     "minutes": 60,
+     "big": "65–66 °C",
+     "do": [
+      "Mash in. Stir out any dough balls.",
+      "Hold 65–66 °C for 60 min, lid on."
+     ],
+     "check": "If the kit sheet gives a different mash temperature, the kit sheet wins."
+    },
+    {
+     "id": "mashout",
+     "title": "Mash out",
+     "plan": "10:15",
+     "minutes": 10,
+     "big": "75 °C",
+     "do": [
+      "Raise to 75 °C.",
+      "Hold 10 min."
+     ]
+    },
+    {
+     "id": "sparge",
+     "title": "Sparge",
+     "plan": "10:25",
+     "big": "~27 L",
+     "do": [
+      "Lift the malt pipe.",
+      "Sparge with about 11 L at 76 °C.",
+      "Aim for about 27 L pre-boil."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "boil",
+     "title": "Boil",
+     "plan": "10:50",
+     "minutes": 60,
+     "big": "Rolling boil",
+     "do": [
+      "Bring to a rolling boil, then tap Start.",
+      "Add each hop or extra when its countdown hits zero."
+     ],
+     "additions": [
+      {
+       "at": 60,
+       "text": "15 g Magnum"
+      },
+      {
+       "at": 15,
+       "text": "200 g maltodextrin + put the chiller in"
+      }
+     ]
+    },
+    {
+     "id": "whirlpool",
+     "title": "Whirlpool",
+     "plan": "11:50",
+     "minutes": 30,
+     "big": "80 °C",
+     "do": [
+      "Flame out.",
+      "Cool to 80 °C.",
+      "Add 15 g each Simcoe, Mosaic, Centennial, Citra.",
+      "Whirlpool 30 min."
+     ]
+    },
+    {
+     "id": "chill",
+     "title": "Chill",
+     "plan": "12:20",
+     "big": "18–19 °C",
+     "do": [
+      "Chill to 18–19 °C."
+     ]
+    },
+    {
+     "id": "pitch",
+     "title": "Transfer and pitch",
+     "plan": "12:45",
+     "big": "OG 1.034",
+     "do": [
+      "Transfer to fermenter 2.",
+      "Take the OG (target 1.034).",
+      "Pitch WHC Low Rider Mk2 (11 g) at 19 °C."
+     ]
+    },
+    {
+     "id": "fridge",
+     "title": "Into the fridge",
+     "plan": "13:00",
+     "big": "19 °C",
+     "do": [
+      "Fermenter into the fridge.",
+      "Set 19 °C.",
+      "Drop the Tilt in."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "porter",
+   "name": "Vanilla & Rum Porter",
+   "style": "Porter",
+   "brew": "Sun 29 Nov · brew 2 · fermenter 1",
+   "batch": "23 L",
+   "targets": {
+    "OG": "1.060",
+    "FG": "1.020",
+    "ABV": "6%",
+    "IBU": "32"
+   },
+   "source": "porter-brew-day-2026-11-21.md (plan times shifted +4h15 from the 9am table)",
+   "ingredients": [
+    {
+     "group": "Grain (5.25 kg)",
+     "items": [
+      {
+       "id": "g1",
+       "text": "4300 g Simpsons Low Colour Maris Otter"
+      },
+      {
+       "id": "g2",
+       "text": "200 g Simpsons Brown Malt"
+      },
+      {
+       "id": "g3",
+       "text": "350 g Weyermann Carafa Special Type 3"
+      },
+      {
+       "id": "g4",
+       "text": "400 g Simpsons Double Roast Crystal"
+      }
+     ]
+    },
+    {
+     "group": "Hops – Bramling Cross whole hops (100 g)",
+     "items": [
+      {
+       "id": "h1",
+       "text": "30 g – 60 min"
+      },
+      {
+       "id": "h2",
+       "text": "20 g – 5 min"
+      },
+      {
+       "id": "h3",
+       "text": "50 g – hop stand 90 °C, 15 min"
+      }
+     ]
+    },
+    {
+     "group": "Extras and yeast",
+     "items": [
+      {
+       "id": "x1",
+       "text": "250 g maltodextrin – 5 min (half the 500 g pack)"
+      },
+      {
+       "id": "y1",
+       "text": "WHC Mango Madness yeast, 11 g"
+      },
+      {
+       "id": "v1",
+       "text": "3 vanilla pods"
+      },
+      {
+       "id": "r1",
+       "text": "~300 ml dark rum (not in kit)"
+      },
+      {
+       "id": "n1",
+       "text": "Yeast nutrient – OPTIONAL, not in stock (dose per the packet, last 10–15 min of boil)"
+      }
+     ]
+    },
+    {
+     "group": "Kit to sanitise",
+     "items": [
+      {
+       "id": "s1",
+       "text": "Fermenter 1, lid, airlock"
+      },
+      {
+       "id": "s2",
+       "text": "Spoon, jug, hydrometer, trial jar"
+      },
+      {
+       "id": "s3",
+       "text": "Wort chiller, hop bag or basket"
+      },
+      {
+       "id": "s4",
+       "text": "Small jar with lid (vanilla soak)"
+      }
+     ]
+    },
+    {
+     "group": "Water",
+     "items": [
+      {
+       "id": "w1",
+       "text": "~20 L strike water at ~68 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w2",
+       "text": "~8 L sparge water at 76 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w3",
+       "text": "~28 L pre-boil – estimate (head brewer), your own numbers win"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "prep",
+     "title": "Prep and strike water",
+     "plan": "13:15",
+     "big": "~20 L · ~68 °C",
+     "do": [
+      "Heat about 20 L of strike water to about 68 °C.",
+      "Clean and sanitise while it heats."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "mash",
+     "title": "Mash",
+     "plan": "13:45",
+     "minutes": 60,
+     "big": "66 °C",
+     "do": [
+      "Mash in. Stir out any dough balls.",
+      "Hold 66 °C for 60 min."
+     ]
+    },
+    {
+     "id": "mashout",
+     "title": "Mash out",
+     "plan": "14:45",
+     "minutes": 10,
+     "big": "75 °C",
+     "do": [
+      "Raise to 75 °C.",
+      "Hold 10 min."
+     ]
+    },
+    {
+     "id": "sparge",
+     "title": "Sparge",
+     "plan": "14:55",
+     "big": "~28 L",
+     "do": [
+      "Lift the malt pipe.",
+      "Sparge with about 8 L at 76 °C.",
+      "Aim for about 28 L pre-boil."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "boil",
+     "title": "Boil",
+     "plan": "15:30",
+     "minutes": 60,
+     "big": "Rolling boil",
+     "do": [
+      "Bring to a rolling boil, then tap Start.",
+      "Add each hop or extra when its countdown hits zero."
+     ],
+     "additions": [
+      {
+       "at": 60,
+       "text": "30 g Bramling Cross"
+      },
+      {
+       "at": 12,
+       "text": "Yeast nutrient, dose per the packet (any time in the last 10–15 min). Skip if you haven't any – none in stock.",
+       "optional": true
+      },
+      {
+       "at": 5,
+       "text": "20 g Bramling Cross + 250 g maltodextrin (dissolve in ~1 L of wort first, then tip back)"
+      }
+     ]
+    },
+    {
+     "id": "hopstand",
+     "title": "Hop stand",
+     "plan": "16:30",
+     "minutes": 15,
+     "big": "90 °C",
+     "do": [
+      "Flame out.",
+      "Cool to 90 °C if above it.",
+      "Add 50 g Bramling Cross.",
+      "Hold 15 min. Recirculate over the hops if you can."
+     ]
+    },
+    {
+     "id": "chill",
+     "title": "Chill",
+     "plan": "16:45",
+     "big": "~30 °C",
+     "do": [
+      "Chill to about 30 °C."
+     ]
+    },
+    {
+     "id": "pitch",
+     "title": "Transfer and pitch",
+     "plan": "~16:45",
+     "big": "OG 1.060",
+     "do": [
+      "Transfer to fermenter 1.",
+      "Take the OG (target 1.060).",
+      "Pitch the Mango Madness.",
+      "Set the controller to 30 °C and leave it."
+     ]
+    },
+    {
+     "id": "vanilla",
+     "title": "Vanilla soak",
+     "big": "300 ml",
+     "do": [
+      "Split the 3 vanilla pods lengthways.",
+      "Cover with about 300 ml dark rum.",
+      "Lid on. They wait until Thu 3 Dec."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "citra-ipa",
+   "name": "Citra IPA",
+   "style": "IPA (Christmas)",
+   "brew": "Sun 6 Dec · fermenter 1",
+   "batch": "23 L",
+   "targets": {
+    "OG": "1.058",
+    "FG": "1.012",
+    "ABV": "~6%",
+    "IBU": "45"
+   },
+   "source": "citra-ipa-brew-day-2026-11-29.md (brew Sun 6 Dec) and schedule.md",
+   "ingredients": [
+    {
+     "group": "Grain",
+     "items": [
+      {
+       "id": "g1",
+       "text": "4800 g Maris Otter"
+      },
+      {
+       "id": "g2",
+       "text": "750 g Munich"
+      },
+      {
+       "id": "g3",
+       "text": "100 g Crystal 150"
+      }
+     ]
+    },
+    {
+     "group": "Hops – Citra (150 g)",
+     "items": [
+      {
+       "id": "h1",
+       "text": "20 g – 60 min"
+      },
+      {
+       "id": "h2",
+       "text": "20 g – 15 min"
+      },
+      {
+       "id": "h3",
+       "text": "30 g – hop stand 80 °C, 10 min"
+      },
+      {
+       "id": "h4",
+       "text": "80 g – dry hop Wed 16 Dec: keep back, bag it in the freezer"
+      }
+     ]
+    },
+    {
+     "group": "Yeast",
+     "items": [
+      {
+       "id": "y1",
+       "text": "2 × US-05"
+      }
+     ]
+    },
+    {
+     "group": "Water",
+     "items": [
+      {
+       "id": "w1",
+       "text": "~21 L strike water at ~68 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w2",
+       "text": "~7 L sparge water at 76 °C – estimate (head brewer), your own numbers win"
+      },
+      {
+       "id": "w3",
+       "text": "~28 L pre-boil – estimate (head brewer), your own numbers win"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "prep",
+     "title": "Prep and strike water",
+     "plan": "09:00",
+     "big": "~21 L · ~68 °C",
+     "do": [
+      "Clean and sanitise fermenter 1, hoses, paddle, thermometer.",
+      "Heat about 21 L of strike water to about 68 °C."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "mash",
+     "title": "Mash",
+     "plan": "09:30",
+     "minutes": 75,
+     "big": "66 °C",
+     "do": [
+      "Dough in at 66 °C. Check the temperature.",
+      "Lid on. Hold 75 min."
+     ]
+    },
+    {
+     "id": "mashout",
+     "title": "Mash out",
+     "plan": "10:45",
+     "minutes": 10,
+     "big": "75 °C",
+     "do": [
+      "Raise to 75 °C.",
+      "Hold 10 min."
+     ]
+    },
+    {
+     "id": "sparge",
+     "title": "Sparge",
+     "plan": "10:55",
+     "big": "~28 L",
+     "do": [
+      "Lift the malt pipe.",
+      "Sparge with about 7 L at 76 °C.",
+      "Aim for about 28 L pre-boil."
+     ],
+     "check": "Water: estimate (head brewer), your own numbers win."
+    },
+    {
+     "id": "heat",
+     "title": "Heat to boil",
+     "plan": "11:15",
+     "big": "Pre-boil",
+     "do": [
+      "Heat to the boil.",
+      "Check the pre-boil gravity."
+     ]
+    },
+    {
+     "id": "boil",
+     "title": "Boil",
+     "plan": "11:40",
+     "minutes": 60,
+     "big": "Rolling boil",
+     "do": [
+      "Rolling boil, then tap Start.",
+      "Add each hop when its countdown hits zero."
+     ],
+     "additions": [
+      {
+       "at": 60,
+       "text": "20 g Citra"
+      },
+      {
+       "at": 15,
+       "text": "20 g Citra (+ whirlfloc and chiller in, if you use them)"
+      }
+     ]
+    },
+    {
+     "id": "hopstand",
+     "title": "Hop stand",
+     "plan": "12:40",
+     "minutes": 10,
+     "big": "80 °C",
+     "do": [
+      "Flame out.",
+      "Cool to 80 °C.",
+      "Add 30 g Citra.",
+      "Hold 10 min."
+     ]
+    },
+    {
+     "id": "chill",
+     "title": "Chill",
+     "plan": "12:50",
+     "big": "~18 °C",
+     "do": [
+      "Chill to about 18 °C."
+     ]
+    },
+    {
+     "id": "pitch",
+     "title": "Transfer and pitch",
+     "plan": "13:30",
+     "big": "OG 1.058",
+     "do": [
+      "Transfer to fermenter 1.",
+      "Take the OG (target 1.058).",
+      "Pitch both US-05.",
+      "Set the controller to 20 °C."
+     ]
+    },
+    {
+     "id": "clean",
+     "title": "Clean down",
+     "plan": "14:00",
+     "big": "Done",
+     "do": [
+      "Clean down.",
+      "Bag 80 g Citra in the freezer for the dry hop on Wed 16 Dec."
+     ]
+    }
+   ]
+  }
+ ]
+}
