@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AB monogram badge">
+<title>AB monogram badge</title>
+<circle cx="32" cy="32" r="31" fill="#B5562A"/>
+<circle cx="32" cy="32" r="26.5" fill="#2A1E17"/>
+<circle cx="32" cy="32" r="28.6" fill="none" stroke="#E8A33D" stroke-width="1.4"/>
+<path d="M10.5 42 L19.5 19 H24.5 L33.5 42 H28 L26.2 37 H17.8 L16 42 Z M19.4 32.6 H24.6 L22 25.2 Z" fill="#FAF6EF" fill-rule="evenodd"/>
+<path d="M35 19 H45.5 Q53 19 53 25 Q53 28.6 49.8 30 Q54 31.3 54 36 Q54 42 46 42 H35 Z M40.3 23.4 V28.4 H45 Q47.8 28.4 47.8 25.9 Q47.8 23.4 45 23.4 Z M40.3 32.6 V37.6 H45.6 Q48.7 37.6 48.7 35.1 Q48.7 32.6 45.6 32.6 Z" fill="#FAF6EF" fill-rule="evenodd"/>
+<path d="M15 48 H49" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M32 44.5 L33.4 47.2 L36.4 47.6 L34.2 49.6 L34.8 52.6 L32 51.2 L29.2 52.6 L29.8 49.6 L27.6 47.6 L30.6 47.2 Z" fill="#E8A33D" stroke="#2A1E17" stroke-width="1.2"/>
+</svg>

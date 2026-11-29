@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7B1E2B">
+<meta name="theme-color" content="#FAF6EF">
+<link rel="apple-touch-icon" href="img/logo-180.png">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
@@ -129,12 +130,40 @@ details.more[open]>summary{margin-bottom:12px}
 .card{border-width:1.5px}
 .hero .bigt{font-weight:700}
 
+
+/* ---- top bar (header redesign) ---- */
+.hdr-photo{display:none}
+.bar{position:sticky;top:0;z-index:20;background:var(--hdrbg);color:var(--hdrfg);border-bottom:4px solid var(--hdrline);box-shadow:0 2px 10px rgba(31,26,23,.08)}
+.bar-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo ttl right" "logo sub sub";align-items:center;column-gap:10px;padding:4px 12px 5px}
+.logo{grid-area:logo;width:40px;height:40px;display:block;align-self:center}
+.ttl{grid-area:ttl;min-width:0}
+.bar h1{font-family:var(--fhead);font-size:1.2rem;line-height:1.15;margin:0;color:var(--hdrfg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row2{grid-area:sub;display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.bar .sub{min-width:0;margin:-2px 0 0;font-size:1rem;line-height:1.3;font-weight:700;color:#A34B22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.right{grid-area:right;display:flex;align-items:center;gap:8px}
+.bar .clock{flex:none;line-height:1.3;font-family:var(--font);font-size:1rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:2px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;border:2px solid #2F4A3A;border-radius:999px;color:#2F4A3A;background:#FFFDF8;text-decoration:none;font-weight:700;font-size:1rem}
+.pill:active{background:#2F4A3A;color:#fff}
+.pill svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pill circle{fill:currentColor;stroke:none}
+.pill span{display:none}
+@media (min-width:600px){.pill span{display:inline}.bar h1{font-size:1.35rem}.logo{width:44px;height:44px}.bar-in{grid-template-columns:auto auto 1fr auto;grid-template-areas:"logo ttl sub right";padding:6px 16px}.bar .sub{margin:0;padding-left:12px;border-left:2px solid var(--line)}.row2{align-items:center}}
+#rname{display:none}
+main{padding-top:14px}
+.now{top:var(--barh,64px)}
+@media not all and (orientation:landscape) and (min-width:700px){.split>div:first-child{display:contents}}
+@media (orientation:landscape) and (max-height:500px){.hdr-photo{display:none}.bar-in{padding:4px 12px}.logo{width:36px;height:36px}}
 </style></head>
 <body>
 <div class="hdr-photo" aria-hidden="true"></div>
-<header class="hdr"><div class="hdr-in"><h1>🍺 Brew Day</h1><div class="clock" id="clock"></div></div></header>
+<header class="bar" id="bar"><div class="bar-in">
+<img class="logo" src="img/logo.svg" alt="" width="40" height="40">
+<h1 class="ttl">Aussie Brewery</h1><div class="row2"><p class="sub" id="sub">Brew Day</p><span class="clock" id="clock" aria-label="Time"></span></div>
+<div class="right">
+<a class="pill" href="/hub/" aria-label="Family Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hub</span></a>
+<a class="pill" href="#" id="homeLink" aria-label="Recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg><span>Recipes</span></a>
+</div></div></header>
 <main>
-<p class="nav"><a href="/hub/">🏠 Hub</a><a href="#" id="homeLink">📋 Recipes</a></p>
 <div id="app"><p>Loading…</p></div>
 <noscript><p>This page needs JavaScript.</p></noscript>
 </main>

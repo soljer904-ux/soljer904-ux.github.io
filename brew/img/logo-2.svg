@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hop cone and rising sun badge">
+<title>Hop cone and rising sun badge</title>
+<circle cx="32" cy="32" r="31" fill="#B5562A"/>
+<circle cx="32" cy="32" r="26.5" fill="#2A1E17"/>
+<circle cx="32" cy="32" r="28.6" fill="none" stroke="#E8A33D" stroke-width="1.4"/>
+<clipPath id="c2"><circle cx="32" cy="32" r="26.5"/></clipPath>
+<g clip-path="url(#c2)">
+<circle cx="32" cy="60" r="16" fill="#E8A33D"/>
+<g stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round">
+<path d="M10 50 L4.5 47.5"/><path d="M13.5 40.5 L9 36.5"/><path d="M54 50 L59.5 47.5"/><path d="M50.5 40.5 L55 36.5"/>
+</g></g>
+<path d="M32 10 Q32.5 6.5 35.5 5.8" stroke="#8CC084" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M35 9 Q43 7 45 13.5 Q38.5 15.5 35 9 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.2"/>
+<path d="M26.5 13 Q26.5 21.075 32 22.5 Q37.5 21.075 37.5 13 Q32 9.675 26.5 13 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M21.5 19 Q21.5 27.075 27 28.5 Q32.5 27.075 32.5 19 Q27 15.675 21.5 19 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M31.5 19 Q31.5 27.075 37 28.5 Q42.5 27.075 42.5 19 Q37 15.675 31.5 19 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.3 25.5 Q18.3 33.575 23.5 35.0 Q28.7 33.575 28.7 25.5 Q23.5 22.175 18.3 25.5 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M26.8 25.5 Q26.8 33.575 32 35.0 Q37.2 33.575 37.2 25.5 Q32 22.175 26.8 25.5 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M35.3 25.5 Q35.3 33.575 40.5 35.0 Q45.7 33.575 45.7 25.5 Q40.5 22.175 35.3 25.5 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M21.4 32 Q21.4 40.075 27 41.5 Q32.6 40.075 32.6 32 Q27 28.675 21.4 32 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M31.4 32 Q31.4 40.075 37 41.5 Q42.6 40.075 42.6 32 Q37 28.675 31.4 32 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M26.4 38.5 Q26.4 46.575 32 48.0 Q37.6 46.575 37.6 38.5 Q32 35.175 26.4 38.5 Z" fill="#8CC084" stroke="#2F4A3A" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

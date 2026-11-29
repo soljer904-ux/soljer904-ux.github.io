@@ -225,6 +225,7 @@
   function render() {
     if (!DATA) return;
     var o = route(), r = o.r && recipe(o.r);
+    setSub(r);
     if (!r) { home(); return; }
     localStorage.setItem(KEY + "last", r.id);
     var st = load(r.id), t = o.t || "step";
@@ -237,6 +238,19 @@
     wakeStatus();
     tick();
   }
+
+  // Header subtitle: beer name and fermenter on recipe screens, page name on the list.
+  function setSub(r) {
+    var el = document.getElementById("sub"); if (!el) return;
+    el.textContent = r ? (r.short || r.name) + (r.fermenter ? " · " + r.fermenter : "") : "Brew Day";
+    document.title = r ? r.name + " – Brew Day" : "Brew Day";
+  }
+  function setBarH() {
+    var b = document.getElementById("bar");
+    if (b) document.documentElement.style.setProperty("--barh", b.offsetHeight + "px");
+  }
+  window.addEventListener("resize", setBarH);
+  setBarH();
 
   // Updates just the numbers once a second (no state change).
   function tick() {
