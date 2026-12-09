@@ -1,2 +1,11 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Signed in</title>
-<body style="font-family:system-ui;padding:2em"><h2>Tesla sign-in complete</h2><p>You can close this tab and tell Eve it's done.</p></body>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesla sign-in</title>
+<body style="font-family:system-ui;padding:2em;max-width:40em">
+<h2>Tesla sign-in complete</h2>
+<p id="m">Tap the button to copy your one-time code, then paste it into the secure box in Eve's chat.</p>
+<input id="c" readonly style="width:100%;font-size:1em;padding:.5em"><p><button id="b" style="font-size:1.1em;padding:.6em 1.2em">Copy code</button></p>
+<script>
+var p=new URLSearchParams(location.search),c=p.get('code');
+if(c){document.getElementById('c').value=c;}else{document.getElementById('m').textContent='No code found. '+(p.get('error_description')||p.get('error')||'');}
+document.getElementById('b').onclick=function(){navigator.clipboard.writeText(c).then(function(){document.getElementById('b').textContent='Copied';});};
+history.replaceState(null,'',location.pathname);
+</script></body>
