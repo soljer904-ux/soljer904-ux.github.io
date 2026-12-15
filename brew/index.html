@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#FAF6EF">
 <link rel="apple-touch-icon" href="img/logo-180.png">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
 <title>Brew Day</title>
 <style>
@@ -153,12 +153,60 @@ main{padding-top:14px}
 .now{top:var(--barh,64px)}
 @media not all and (orientation:landscape) and (min-width:700px){.split>div:first-child{display:contents}}
 @media (orientation:landscape) and (max-height:500px){.hdr-photo{display:none}.bar-in{padding:4px 12px}.logo{width:36px;height:36px}}
+
+/* ---- sync + fermentation ---- */
+.sideinfo{display:inline-flex;align-items:center;gap:4px;flex:none}
+a.sdot{width:30px;height:20px;margin:-12px -7px;padding:12px 7px;box-sizing:content-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;align-self:center}
+.sdot{display:inline-block;flex:none;vertical-align:middle}
+.sdot::after{content:"";display:block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:#2E7D4F}
+span.sdot{width:14px;height:14px;margin-right:8px}span.sdot::after{width:14px;height:14px}
+.sdot.busy::after{background:#E8A33D}
+.sdot.down::after,.sdot.key::after{background:#B3261E}
+.sdot.off::after{background:transparent;border:2px solid #8C7B6B}
+.syncbtn{margin-top:12px;justify-content:flex-start;font-family:var(--font);font-weight:700;text-decoration:none}
+.syncline{display:flex;align-items:center;font-size:1.15rem;margin:0 0 8px}
+.qr{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;max-width:300px;margin:4px auto 14px}
+.qr svg{display:block;width:100%;height:auto}
+.lbl{display:block;font-weight:700;margin:12px 0 6px}
+.adj input[type=text]{font-family:var(--font);font-size:1.3rem}
+#pairIn{font-size:1rem}
+.adj input.bad{border-color:#B3261E}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1 1 auto;padding:0 6px;font-size:1rem;min-width:0}
+.ferm .fbig{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:4px 0 8px}
+.ferm .fbig b{display:block;font-family:var(--ftimer);font-size:1.95rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.ferm .fbig div:first-child b{font-size:2.6rem}
+.ferm .fbig small{font-size:.95rem;opacity:.9}
+.flag{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:800;font-size:1.05rem}
+.flag.ok{background:#E9F3EC;color:#1F4D33}.flag.warn{background:var(--warn);color:var(--duefg)}
+.flag em{font-style:normal;font-weight:600;font-size:.85rem;opacity:.8;margin-left:4px;text-transform:lowercase}
+.chart{display:block;width:100%;height:auto;margin:0 0 6px}
+.chart .gl{stroke:var(--line);stroke-width:1}.chart .gl.v{stroke-dasharray:2 4}
+.chart .ax{font:11px var(--font);fill:var(--muted)}.chart .ax.t{fill:#2F4A3A}.chart .ax.f{fill:#A34B22;font-weight:700}
+.chart .sgl{fill:none;stroke:#A34B22;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart .sgd{fill:#A34B22}
+.chart .tl{fill:none;stroke:#2F4A3A;stroke-width:1.6;opacity:.75;stroke-linejoin:round}
+.chart .fgl{stroke:#A34B22;stroke-width:1.5;stroke-dasharray:6 5}
+.chart .md{fill:#FFFDF8;stroke:#1F1A17;stroke-width:2}
+.chart .ogl{stroke:#8C7B6B;stroke-width:1.2;stroke-dasharray:2 4}.chart .ax.o{fill:#6b5c4e}
+.chart .mk{stroke:#2F4A3A;stroke-width:1.5;stroke-dasharray:5 3;opacity:.65}
+.chart .mt{font-weight:700;fill:#2F4A3A;paint-order:stroke;stroke:#FFFDF8;stroke-width:3px}
+.lg.o{border-top:2px dotted #8C7B6B}
+.plan{font-size:.95rem;margin:0 0 6px;color:var(--fg)}
+.flag + .flag{margin-left:4px}
+.legend{font-size:.9rem;color:var(--muted);margin:0 0 6px}
+.lg{display:inline-block;width:18px;height:0;border-top:3px solid #A34B22;vertical-align:middle;margin:0 4px 0 8px}
+.lg:first-child{margin-left:0}.lg.t{border-top:2px solid #2F4A3A}.lg.f{border-top:2px dashed #A34B22}
+.lg.m{width:11px;height:11px;border:2px solid #1F1A17;border-radius:50%;background:#FFFDF8}
+.nochart{padding:30px 0;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:12px;margin:0 0 8px}
+.grav h2{font-size:1.2rem}.gsaved{margin:0 0 8px;font-size:1.1rem}.gsaved b{font-family:var(--ftimer);font-size:1.5rem;margin-right:4px}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:1rem;text-decoration:underline;padding:10px 0 0;cursor:pointer}
 </style></head>
 <body>
 <div class="hdr-photo" aria-hidden="true"></div>
 <header class="bar" id="bar"><div class="bar-in">
 <img class="logo" src="img/logo.svg" alt="" width="40" height="40">
-<h1 class="ttl">Aussie Brewery</h1><div class="row2"><p class="sub" id="sub">Brew Day</p><span class="clock" id="clock" aria-label="Time"></span></div>
+<h1 class="ttl">Aussie Brewery</h1><div class="row2"><p class="sub" id="sub">Brew Day</p><span class="sideinfo"><a class="sdot off" id="sdot" href="#sync" aria-label="Sync: not paired" title="Sync: not paired"></a><span class="clock" id="clock" aria-label="Time"></span></span></div>
 <div class="right">
 <a class="pill" href="/hub/" aria-label="Family Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hub</span></a>
 <a class="pill" href="#" id="homeLink" aria-label="Recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg><span>Recipes</span></a>
@@ -167,5 +215,6 @@ main{padding-top:14px}
 <div id="app"><p>Loading…</p></div>
 <noscript><p>This page needs JavaScript.</p></noscript>
 </main>
+<script src="qrcode.js"></script>
 <script src="app.js"></script>
 </body></html>

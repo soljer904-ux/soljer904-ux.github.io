@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-13",
  "source_note": "Copied from the head brewer's brew-day notes (29 Nov 2026). Water figures are estimates (head brewer); your own numbers win. Times marked 'plan' are from the notes; the timers use the times you actually tap.",
  "upcoming": [
   {
@@ -33,12 +33,6 @@
    "what": "Dump yeast and dry hop (20 g each Simcoe, Mosaic, Centennial, Citra, 48 h)"
   },
   {
-   "date": "2026-12-06",
-   "label": "Sun 6 Dec",
-   "beer": "Citra IPA",
-   "what": "Brew day"
-  },
-  {
    "date": "2026-12-07",
    "label": "Mon 7 Dec",
    "beer": "Low Rider",
@@ -51,32 +45,32 @@
    "what": "Keg"
   },
   {
-   "date": "2026-12-14",
-   "label": "Mon 14 Dec",
+   "date": "2026-12-17",
+   "label": "Thu 17 Dec",
    "beer": "Citra IPA",
-   "what": "Gravity check (target FG 1.012)"
+   "what": "Gravity check (target FG 1.011)"
   },
   {
-   "date": "2026-12-16",
-   "label": "Wed 16 Dec",
+   "date": "2026-12-18",
+   "label": "Fri 18 Dec",
    "beer": "Citra IPA",
    "what": "Dry hop 80 g Citra"
   },
   {
-   "date": "2026-12-19",
-   "label": "Sat 19 Dec",
+   "date": "2026-12-21",
+   "label": "Mon 21 Dec",
    "beer": "Citra IPA",
    "what": "Cold crash"
   },
   {
-   "date": "2026-12-20",
-   "label": "Sun 20 Dec",
+   "date": "2026-12-22",
+   "label": "Tue 22 Dec",
    "beer": "Citra IPA",
    "what": "Keg"
   },
   {
-   "date": "2026-12-23",
-   "label": "Wed 23 Dec",
+   "date": "2026-12-24",
+   "label": "Thu 24 Dec",
    "beer": "Citra IPA",
    "what": "Ready (about)"
   }
@@ -600,11 +594,11 @@
    "id": "citra-ipa",
    "name": "Citra IPA",
    "style": "IPA (Christmas)",
-   "brew": "Sun 6 Dec · fermenter 1",
+   "brew": "Sat 12 Dec · fermenter 1",
    "batch": "23 L",
    "targets": {
     "OG": "1.058",
-    "FG": "1.012",
+    "FG": "1.011",
     "ABV": "~6%",
     "IBU": "45"
    },
@@ -823,7 +817,32 @@
     }
    ],
    "fermenter": "Fermenter 1",
-   "short": "Citra IPA"
+   "short": "Citra IPA",
+   "ferm": {
+    "og": 1.053,
+    "markers": [
+     {
+      "date": "2026-12-17",
+      "label": "Gravity check",
+      "short": "Check"
+     },
+     {
+      "date": "2026-12-18",
+      "label": "Dry hop",
+      "short": "Dry hop"
+     },
+     {
+      "date": "2026-12-21",
+      "label": "Cold crash",
+      "short": "Crash"
+     },
+     {
+      "date": "2026-12-22",
+      "label": "Keg",
+      "short": "Keg"
+     }
+    ]
+   }
   }
  ]
 }
